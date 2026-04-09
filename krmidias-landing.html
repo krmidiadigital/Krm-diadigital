@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KRMídias — Presença que Converte</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ========================================
+           CSS VARIABLES & RESET
+        ======================================== */
+        :root {
+            --color-black: #0A0A0A;
+            --color-white: #FAFAFA;
+            --color-gray: #6B6B6B;
+            --color-gray-light: #E0E0E0;
+            --color-orange: #E85D04;
+            --color-orange-dark: #C44F03;
+            
+            --font-display: 'Syne', sans-serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+            
+            --section-spacing: 140px;
+            --container-max: 1200px;
+            --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-white);
+            color: var(--color-black);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        /* ========================================
+           TYPOGRAPHY
+        ======================================== */
+        h1, h2, h3, h4 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+        
+        h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+        
+        h2 {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            margin-bottom: 1.2rem;
+        }
+        
+        h3 {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            margin-bottom: 1rem;
+        }
+        
+        p {
+            font-size: clamp(1rem, 1.5vw, 1.125rem);
+            line-height: 1.7;
+            color: var(--color-gray);
+            font-weight: 400;
+        }
+        
+        /* ========================================
+           LAYOUT UTILITIES
+        ======================================== */
+        .container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .section {
+            padding: var(--section-spacing) 0;
+            position: relative;
+        }
+        
+        .section-dark {
+            background-color: var(--color-black);
+            color: var(--color-white);
+        }
+        
+        .section-dark p {
+            color: #A0A0A0;
+        }
+        
+        /* ========================================
+           ANIMATIONS
+        ======================================== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-in {
+            animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            opacity: 0;
+        }
+        
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        
+        /* ========================================
+           BUTTONS
+        ======================================== */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            font-family: var(--font-display);
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--color-orange);
+            color: var(--color-white);
+            border: 2px solid var(--color-orange);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--color-orange-dark);
+            border-color: var(--color-orange-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(232, 93, 4, 0.3);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--color-white);
+            border: 2px solid var(--color-white);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--color-white);
+            color: var(--color-black);
+            transform: translateY(-2px);
+        }
+        
+        /* ========================================
+           HEADER/NAV
+        ======================================== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background-color: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition-smooth);
+        }
+        
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            max-width: var(--container-max);
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--color-white);
+            text-decoration: none;
+            letter-spacing: -0.03em;
+        }
+        
+        .logo span {
+            color: var(--color-orange);
+        }
+        
+        /* ========================================
+           HERO SECTION
+        ======================================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #0A0A0A 0%, #1A1A1A 100%);
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: radial-gradient(circle at top right, rgba(232, 93, 4, 0.15), transparent 70%);
+            pointer-events: none;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+        
+        .hero h1 {
+            color: var(--color-white);
+            margin-bottom: 2rem;
+        }
+        
+        .hero-subtitle {
+            font-size: clamp(1.125rem, 2vw, 1.5rem);
+            color: #B0B0B0;
+            margin-bottom: 3rem;
+            max-width: 700px;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+        
+        .hero-cta {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        /* ========================================
+           PROBLEM SECTION
+        ======================================== */
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+        
+        .problem-card {
+            padding: 2.5rem;
+            background-color: #F5F5F5;
+            border-left: 3px solid var(--color-orange);
+            transition: var(--transition-smooth);
+        }
+        
+        .problem-card:hover {
+            transform: translateX(10px);
+            background-color: #EFEFEF;
+        }
+        
+        .problem-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--color-black);
+        }
+        
+        .problem-card p {
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        
+        /* ========================================
+           SOLUTION SECTION
+        ======================================== */
+        .solution-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+            margin-top: 4rem;
+        }
+        
+        .solution-text h3 {
+            color: var(--color-white);
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+        
+        .solution-features {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+        }
+        
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--color-orange);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--color-white);
+        }
+        
+        .feature-content h4 {
+            color: var(--color-white);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            font-family: var(--font-display);
+        }
+        
+        .feature-content p {
+            color: #A0A0A0;
+            font-size: 0.95rem;
+        }
+        
+        /* ========================================
+           METHOD SECTION
+        ======================================== */
+        .method-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 4rem;
+            margin-top: 5rem;
+        }
+        
+        .method-step {
+            position: relative;
+            padding: 2.5rem;
+            background-color: var(--color-white);
+            border: 1px solid var(--color-gray-light);
+            transition: var(--transition-smooth);
+        }
+        
+        .method-step:hover {
+            border-color: var(--color-orange);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .step-number {
+            position: absolute;
+            top: -20px;
+            left: 2.5rem;
+            width: 50px;
+            height: 50px;
+            background-color: var(--color-orange);
+            color: var(--color-white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1.5rem;
+        }
+        
+        .method-step h3 {
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        /* ========================================
+           PORTFOLIO SECTION
+        ======================================== */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+        
+        .portfolio-card {
+            background-color: #F8F8F8;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+            border: 1px solid var(--color-gray-light);
+        }
+        
+        .portfolio-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .portfolio-image {
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(135deg, #E85D04 0%, #FF8A3D 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-white);
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 800;
+            opacity: 0.9;
+        }
+        
+        .portfolio-content {
+            padding: 2rem;
+        }
+        
+        .portfolio-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+        }
+        
+        .portfolio-content p {
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .portfolio-tag {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background-color: var(--color-orange);
+            color: var(--color-white);
+            font-size: 0.8rem;
+            font-weight: 600;
+            border-radius: 3px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        /* ========================================
+           DIFFERENTIALS SECTION
+        ======================================== */
+        .differentials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+        
+        .differential-item {
+            padding: 2.5rem 2rem;
+            background-color: rgba(232, 93, 4, 0.05);
+            border-left: 4px solid var(--color-orange);
+            transition: var(--transition-smooth);
+        }
+        
+        .differential-item:hover {
+            background-color: rgba(232, 93, 4, 0.1);
+            transform: translateX(10px);
+        }
+        
+        .differential-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--color-black);
+        }
+        
+        .differential-item p {
+            font-size: 1rem;
+        }
+        
+        /* ========================================
+           FILTER SECTION
+        ======================================== */
+        .filter-section {
+            background: linear-gradient(135deg, var(--color-black) 0%, #2A2A2A 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .filter-section::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(232, 93, 4, 0.1), transparent 70%);
+            pointer-events: none;
+        }
+        
+        .filter-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .filter-content h2 {
+            color: var(--color-white);
+            margin-bottom: 1.5rem;
+        }
+        
+        .filter-content p {
+            font-size: 1.2rem;
+            color: #B0B0B0;
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+        
+        .filter-highlight {
+            font-size: 1.1rem;
+            color: var(--color-orange);
+            font-weight: 600;
+            margin-top: 2rem;
+            font-family: var(--font-display);
+            letter-spacing: 0.02em;
+        }
+        
+        /* ========================================
+           CTA FINAL SECTION
+        ======================================== */
+        .cta-final {
+            background-color: var(--color-orange);
+            text-align: center;
+            position: relative;
+        }
+        
+        .cta-final h2 {
+            color: var(--color-white);
+            margin-bottom: 1.5rem;
+        }
+        
+        .cta-final p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* ========================================
+           FOOTER
+        ======================================== */
+        .footer {
+            background-color: var(--color-black);
+            color: var(--color-white);
+            padding: 4rem 0 2rem;
+            text-align: center;
+        }
+        
+        .footer-logo {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.03em;
+        }
+        
+        .footer-logo span {
+            color: var(--color-orange);
+        }
+        
+        .footer p {
+            color: #6B6B6B;
+            font-size: 0.9rem;
+            margin-top: 2rem;
+        }
+        
+        /* ========================================
+           RESPONSIVE
+        ======================================== */
+        @media (max-width: 768px) {
+            :root {
+                --section-spacing: 80px;
+            }
+            
+            .solution-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .hero-cta {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .method-steps {
+                grid-template-columns: 1fr;
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* ========================================
+           UTILITY CLASSES
+        ======================================== */
+        .text-center {
+            text-align: center;
+        }
+        
+        .mb-2 {
+            margin-bottom: 2rem;
+        }
+        
+        .mb-3 {
+            margin-bottom: 3rem;
+        }
+        
+        .mt-4 {
+            margin-top: 4rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <nav class="nav">
+            <a href="#" class="logo">KR<span>Mídias</span></a>
+            <a href="https://wa.me/message/65C2CI5CX6DPB1" class="btn btn-primary">Falar com Especialista</a>
+        </nav>
+    </header>
+    
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="animate-in delay-1">
+                    Sua marca não parece<br>o quanto você realmente fatura
+                </h1>
+                <p class="hero-subtitle animate-in delay-2">
+                    Empresas locais perdem vendas todos os dias por falta de presença digital estratégica. 
+                    Conteúdo premium não é custo — é a diferença entre ser mais um ou ser a escolha óbvia.
+                </p>
+                <div class="hero-cta animate-in delay-3">
+                    <a href="https://wa.me/message/65C2CI5CX6DPB1" target="_blank" class="btn btn-primary">Solicitar Diagnóstico</a>
+                    <a href="#metodo" class="btn btn-secondary">Conhecer Método</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- PROBLEMA SECTION -->
+    <section class="section">
+        <div class="container">
+            <h2 class="text-center mb-3">O custo da invisibilidade</h2>
+            <p class="text-center mb-2" style="max-width: 700px; margin-left: auto; margin-right: auto;">
+                Negócios que faturam alto, mas não transmitem o valor que deveriam. O mercado julga pela aparência — e você perde oportunidades.
+            </p>
+            
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <h3>Posicionamento fraco</h3>
+                    <p>Sua concorrência está investindo em presença digital. Quem não aparece, não existe na mente do cliente.</p>
+                </div>
+                
+                <div class="problem-card">
+                    <h3>Percepção de baixo valor</h3>
+                    <p>Conteúdo amador transmite amadorismo. Clientes em potencial desconfiam antes mesmo de conhecer seu trabalho.</p>
+                </div>
+                
+                <div class="problem-card">
+                    <h3>Vendas perdidas</h3>
+                    <p>Sem presença estratégica, você depende 100% de indicação. Seu crescimento está limitado à sua rede atual.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- SOLUÇÃO SECTION -->
+    <section class="section section-dark">
+        <div class="container">
+            <h2 class="text-center mb-3">Presença que converte em autoridade</h2>
+            <p class="text-center mb-2" style="max-width: 800px; margin-left: auto; margin-right: auto; color: #A0A0A0;">
+                A KRMídias não cria apenas vídeos e fotos. Construímos presença digital estratégica que 
+                posiciona sua marca como referência, gera desejo e atrai os clientes certos.
+            </p>
+            
+            <div class="solution-content">
+                <div class="solution-text">
+                    <h3>Como transformamos negócios locais em marcas desejadas</h3>
+                </div>
+                
+                <div class="solution-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">01</div>
+                        <div class="feature-content">
+                            <h4>Conteúdo estratégico</h4>
+                            <p>Produção orientada a resultado. Cada frame comunica profissionalismo e valor.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">02</div>
+                        <div class="feature-content">
+                            <h4>Identidade premium</h4>
+                            <p>Criamos uma linguagem visual que eleva percepção e diferencia você da concorrência.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">03</div>
+                        <div class="feature-content">
+                            <h4>Posicionamento de marca</h4>
+                            <p>Não vendemos serviços — vendemos a transformação que você gera na vida dos clientes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- MÉTODO SECTION -->
+    <section id="metodo" class="section">
+        <div class="container">
+            <h2 class="text-center mb-3">Método KR de Posicionamento Digital</h2>
+            <p class="text-center mb-2" style="max-width: 750px; margin-left: auto; margin-right: auto;">
+                Um processo estratégico que transforma sua presença digital em ferramenta de crescimento e autoridade no mercado local.
+            </p>
+            
+            <div class="method-steps">
+                <div class="method-step">
+                    <div class="step-number">1</div>
+                    <h3>Diagnóstico Estratégico</h3>
+                    <p>Analisamos seu negócio, concorrência e oportunidades de mercado para criar uma estratégia sob medida.</p>
+                </div>
+                
+                <div class="method-step">
+                    <div class="step-number">2</div>
+                    <h3>Produção Premium</h3>
+                    <p>Captação profissional com direção de conteúdo focada em transmitir valor, credibilidade e desejo.</p>
+                </div>
+                
+                <div class="method-step">
+                    <div class="step-number">3</div>
+                    <h3>Distribuição Inteligente</h3>
+                    <p>Entregamos um sistema de conteúdo que mantém sua marca presente, relevante e gerando oportunidades.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- PORTFÓLIO SECTION -->
+    <section class="section section-dark">
+        <div class="container">
+            <h2 class="text-center mb-3">Empresas que elevaram seu posicionamento</h2>
+            <p class="text-center mb-2" style="max-width: 700px; margin-left: auto; margin-right: auto; color: #A0A0A0;">
+                Negócios locais que entenderam: presença digital estratégica é investimento, não gasto.
+            </p>
+            
+            <div class="portfolio-grid">
+                <div class="portfolio-card">
+                    <div class="portfolio-image">NF</div>
+                    <div class="portfolio-content">
+                        <h3>Nuflow</h3>
+                        <p>Marca de performance e bem-estar que construiu autoridade digital através de conteúdo estratégico focado em lifestyle e resultados reais.</p>
+                        <span class="portfolio-tag">Nutrição & Performance</span>
+                    </div>
+                </div>
+                
+                <div class="portfolio-card">
+                    <div class="portfolio-image">VP</div>
+                    <div class="portfolio-content">
+                        <h3>Vila Paiva</h3>
+                        <p>Estabelecimento que se posicionou como referência regional através de produção visual que transmite experiência e exclusividade.</p>
+                        <span class="portfolio-tag">Gastronomia & Eventos</span>
+                    </div>
+                </div>
+                
+                <div class="portfolio-card">
+                    <div class="portfolio-image">H54</div>
+                    <div class="portfolio-content">
+                        <h3>Hard54 Farroupilha</h3>
+                        <p>Centro de treinamento que construiu comunidade e autoridade através de conteúdo que inspira transformação e alta performance.</p>
+                        <span class="portfolio-tag">Fitness & Performance</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- DIFERENCIAIS SECTION -->
+    <section class="section">
+        <div class="container">
+            <h2 class="text-center mb-3">Por que somos diferentes</h2>
+            
+            <div class="differentials-grid">
+                <div class="differential-item">
+                    <h3>Não vendemos vídeos</h3>
+                    <p>Vendemos presença estratégica que posiciona sua marca e atrai clientes de alto valor.</p>
+                </div>
+                
+                <div class="differential-item">
+                    <h3>Foco em resultado</h3>
+                    <p>Cada produção é pensada para gerar percepção de valor, credibilidade e oportunidades de negócio.</p>
+                </div>
+                
+                <div class="differential-item">
+                    <h3>Atendimento exclusivo</h3>
+                    <p>Trabalhamos lado a lado com empresários que entendem o valor de investir em posicionamento.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FILTRO SECTION -->
+    <section class="section filter-section">
+        <div class="container">
+            <div class="filter-content">
+                <h2>Trabalhamos com um número limitado de empresas por região</h2>
+                <p>
+                    Nosso compromisso é com qualidade e exclusividade. Por isso, atendemos apenas negócios 
+                    que valorizam investimento estratégico e buscam crescimento real.
+                </p>
+                <p>
+                    Não é para todo mundo. É para quem quer ser referência.
+                </p>
+                <p class="filter-highlight">
+                    Vagas limitadas para garantir atendimento personalizado
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA FINAL SECTION -->
+    <section id="contato" class="section cta-final">
+        <div class="container">
+            <h2>Solicite seu diagnóstico estratégico</h2>
+            <p>
+                Vamos analisar sua presença digital atual, identificar oportunidades e apresentar 
+                como a KRMídias pode posicionar seu negócio como autoridade no mercado local.
+            </p>
+            <a href="https://wa.me/message/65C2CI5CX6DPB1" target="_blank" class="btn btn-secondary">Falar com Especialista</a>
+        </div>
+    </section>
+    
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-logo">KR<span>Mídias</span></div>
+            <p>© 2024 KRMídias — Presença Digital Estratégica</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Header scroll effect
+        let lastScroll = 0;
+        const header = document.querySelector('.header');
+        
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                header.style.padding = '1rem 0';
+            } else {
+                header.style.padding = '1.5rem 0';
+            }
+            
+            lastScroll = currentScroll;
+        });
+        
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe elements for animation (excluding hero which auto-animates)
+        document.querySelectorAll('.problem-card, .method-step, .portfolio-card, .differential-item').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
